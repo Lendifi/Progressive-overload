@@ -536,6 +536,13 @@
   .proghint:has(+ .progwhy:not([hidden])){margin-bottom:2px;}
   .prognear{font-size:15px;line-height:1.4;color:var(--cobalt-dk);font-weight:800;margin:-2px 0 10px;}
   .prognear[hidden]{display:none;}
+  .progtarget{font-size:15px;line-height:1.4;color:var(--ink);font-weight:800;margin:-2px 0 10px;}
+  .progtarget[hidden]{display:none;}
+  /* v31: first-workout "what to do" banner (new users only, until the first logged session) */
+  .firsttip{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--cobalt);border-radius:14px;padding:12px 12px 12px 16px;margin-bottom:14px;}
+  .firsttip[hidden]{display:none;}
+  .firsttip p{flex:1;font-size:16px;line-height:1.4;font-weight:700;color:var(--ink);margin:0;}
+  .firsttip button{flex:none;min-width:64px;min-height:44px;padding:10px 14px;border:0;border-radius:10px;background:var(--cobalt);color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer;}
   .progwhy{font-size:13.5px;line-height:1.4;color:var(--steel);font-weight:600;margin:0 0 10px;}
   button.samelast{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:0 0 10px;padding:10px 14px;background:#fff;border:2px solid var(--cobalt);border-radius:10px;color:var(--cobalt-dk);font:inherit;font-size:15px;font-weight:800;cursor:pointer;touch-action:manipulation;}
   button.samelast[hidden]{display:none;}
@@ -987,7 +994,7 @@ if (typeof window.storage === "undefined") {
       <li><a href="/free-gym-workout-tracker-no-account/">Gym workout tracker with no account</a></li>
     </ul>
   </footer>
-  <p class="buildtag">build v30 &middot; map: OpenStreetMap / Esri</p>
+  <p class="buildtag">build v31 &middot; map: OpenStreetMap / Esri</p>
 </div>
 
 <!-- ============ prebuilt ============ -->
@@ -1131,7 +1138,7 @@ if (typeof window.storage === "undefined") {
       <div class="rm-map" id="map"></div>
       <div class="rm-hint" id="hint">Tap the map to drop your first point</div>
       <div class="rm-status" id="status"></div>
-      <div class="rm-diag" id="diagLine" aria-hidden="true">v30 · opening…</div>
+      <div class="rm-diag" id="diagLine" aria-hidden="true">v31 · opening…</div>
     </div>
     <div class="rm-rail">
       <div class="rm-railhead"><span id="railLabel">Distance rail</span><span id="railTotal">0.00 mi</span></div>
@@ -2186,6 +2193,7 @@ function tickCell(c, cell, forceOn, typing){
   }
   paintCell(cell);
   recordCard(c);
+  paintTarget(c);   /* v31: the target line goes away once a set is ticked */
   if(cell.d){ liftWakeStart(); if(liftMarked === cell.inp) liftMark(null); }
   if(cell.d && !was && !forceOn) advanceAfterTick(c, c.cells.indexOf(cell), !!typing);   /* v23 */
 }
@@ -2206,7 +2214,7 @@ function buildGrid(c, keep){
     inp.setAttribute("enterkeyhint", "next"); inp.setAttribute("autocomplete", "off");
     var unitWord = c.u === "sec" ? "seconds" : c.u === "time" ? "time" : (plan.kind === "dist" ? "distance" : "reps");
     inp.setAttribute("aria-label", c.n + " " + label + " " + unitWord);
-    inp.placeholder = targetFor(c.hit, plan, k, c.u) || (c.u === "time" ? "m:ss" : "");
+    inp.placeholder = phFor(c, plan, k) || (c.u === "time" ? "m:ss" : "");
     var btn = el("button", "set"); btn.type = "button";
     var cell = { inp: inp, btn: btn, label: label, r: null, d: false };
     if(old[k]){ cell.r = old[k].r; cell.d = old[k].d; inp.value = old[k].inp.value; }
@@ -2258,10 +2266,63 @@ function paintHint(c){
   var why = c.card.querySelector(".progwhy");
   var near = c.card.querySelector(".prognear");
   if(near){ var nm = (nw == null && c.u === "lbs" && c.hit) ? nearMiss(c.hit.e, c.n, c.hit.s) : null; near.textContent = nm ? nm.text : ""; near.hidden = !nm; }
+  paintTarget(c, nw);
   if(nw == null){ line.textContent = ""; line.hidden = true; if(why){ why.textContent = ""; why.hidden = true; } return; }
   line.textContent = "Try " + fmtLb(nw) + " lb next";
   line.hidden = false;
   if(why){ why.textContent = progWhy(c.hit.e, nw); why.hidden = !why.textContent; }
+}
+/* v31: "Target today" line, shown before the first set of the card is ticked. Reads the same numbers the card already uses:
+   nextWeight() for a heavier weight (reps start back at the low end of the range), else the set placeholders
+   at the weight the box is prefilled with. No history: the low end of the rep range. It changes no progression math. */
+/* v31: one source for the suggestion. After a weight bump (nextWeight() says yes) the reps restart at the bottom
+   of the range, so the placeholders, the prefilled weight and the Target today line all say the same thing.
+   Without a bump this is exactly targetFor(), the v30 placeholder. nextWeight() itself is not changed. */
+function bumpFor(c){ return (c && c.u === "lbs" && c.hit) ? nextWeight(c.hit.e, c.n, c.hit.s) : null; }
+function phFor(c, plan, k){
+  if(plan && plan.kind === "reps" && plan.lo !== null && bumpFor(c) != null) return String(plan.lo);
+  return targetFor(c.hit, plan, k, c.u);
+}
+function syncSuggest(c){
+  var plan = c.plan || parseScheme(c.scheme);
+  c.cells.forEach(function(cell, k){ cell.inp.placeholder = phFor(c, plan, k) || (c.u === "time" ? "m:ss" : ""); });
+  /* the weight box follows only while it still holds our own prefill and the card is unused: a typed weight is never overwritten */
+  if(c.wEl && !c.touched && c.wPre !== undefined && c.wEl.value === c.wPre){
+    var lw = null;
+    entriesFor(c.n, CUR && CUR.sess ? CUR.sess.id : null).some(function(row){ if(row.e.w && String(row.e.w).trim()){ lw = row.e.w; return true; } return false; });
+    c.wLast = lw ? String(lw) : "";
+    var bw = bumpFor(c), pre = bw != null ? fmtLb(bw) : c.wLast;
+    c.wEl.value = pre; c.wPre = pre;
+  }
+}
+function targetText(c, nw){
+  if(!c || c.u === "time") return "";
+  var p = parseScheme(c.scheme), sch = String(c.scheme || "");
+  var unit = c.u === "sec" || p.kind === "sec" ? " sec" : "";
+  var dm = /\d\s*(yd|m|steps?)\b/i.exec(sch); if(p.kind === "dist" && dm) unit = " " + dm[1];
+  var per = /\/\s*(arm|leg|side)\b/i.exec(sch), each = per ? " each " + per[1].toLowerCase() : "";
+  var e = c.hit && c.hit.e, wt = "";
+  if(c.u === "lbs" && nw != null){
+    return "Target today: " + p.sets + "x" + p.lo + unit + each + " at " + fmtLb(nw) + " lb";
+  }
+  var lwn = c.u === "lbs" ? parseWeight(c.wLast !== undefined ? c.wLast : (e && e.w)) : null;
+  if(lwn > 0) wt = " at " + fmtLb(lwn) + " lb";
+  var t = [];
+  for(var k = 0; k < p.sets; k++) t.push(phFor(c, p, k));
+  if(t.some(function(x){ return !x; })){
+    if(p.kind === "max" && !t.some(function(x){ return !!x; })) return "Target today: " + p.sets + " sets, as many reps as you can" + each;
+    return "";
+  }
+  var same = t.every(function(x){ return x === t[0]; });
+  var body = same ? p.sets + "x" + t[0] + unit : t.join(", ") + (unit || " reps");
+  return "Target today: " + body + each + wt;
+}
+function paintTarget(c, nw){
+  var line = c && c.card && c.card.querySelector(".progtarget"); if(!line) return;
+  if(nw === undefined) nw = (c.u === "lbs" && c.hit) ? nextWeight(c.hit.e, c.n, c.hit.s) : null;
+  var started = (c.cells || []).some(function(x){ return x.d; });
+  var t = started ? "" : targetText(c, nw);
+  line.textContent = t; line.hidden = !t;
 }
 /* v28: the reason for the hint, read from the same rule as nextWeight(): every planned set reached the top of the rep range */
 function progWhy(entry, nw){
@@ -2321,7 +2382,7 @@ function refreshName(name){
     if(canonName(c.n) !== canonName(name)) return;
     c.hit = lastEntry(c.n, CUR.sess ? CUR.sess.id : null);
     paintLast(c);
-    c.cells.forEach(function(cell, k){ cell.inp.placeholder = targetFor(c.hit, c.plan, k, c.u) || (c.u === "time" ? "m:ss" : ""); });
+    syncSuggest(c);   /* v31: placeholders and the untouched weight box follow the same suggestion as the Target today line */
     if(c.histOpen) paintHist(c);
   });
 }
@@ -2336,7 +2397,7 @@ function setStep(name, v){
   if(!PREFS.step || typeof PREFS.step !== "object" || Array.isArray(PREFS.step)) PREFS.step = {};
   PREFS.step[name] = v;
   prefsWriteNow();
-  (CUR && CUR.cards || []).forEach(function(x){ if(x.n === name){ paintStep(x); paintHint(x); } });
+  (CUR && CUR.cards || []).forEach(function(x){ if(x.n === name){ paintStep(x); syncSuggest(x); paintHint(x); } });
 }
 function holdStepFocus(btn){
   btn.addEventListener("mousedown", function(e){ e.preventDefault(); });
@@ -2462,6 +2523,7 @@ function deleteEntry(c, s, e){
   if(focusBtn) focusBtn.focus();
 }
 
+var firstTipOff = false;   /* v31: "Got it" on the first-workout banner, this visit only */
 function openWorkout(title, names, editable, opts){
   opts = opts || {};
   histFlush();
@@ -2496,6 +2558,15 @@ function openWorkout(title, names, editable, opts){
     h.appendChild(sv);
   }
   host.appendChild(h);
+  /* v31: first-workout "what to do" banner. Only on the beginner workout, only while ft:hist has no session yet.
+     "Got it" hides it for this visit (nothing is stored). */
+  if(opts.wid === "pb:" + window.__poFirstId && !firstTipOff && !(HIST && HIST.sessions && HIST.sessions.length)){
+    var tip = el("div", "firsttip");
+    tip.id = "firstTip"; tip.setAttribute("role", "note");
+    tip.innerHTML = '<p id="firstTipT">Do each exercise, type your reps, tap Done. We will tell you what to try next time.</p><button type="button" id="firstTipX" aria-label="Got it, hide this tip">Got it</button>';
+    tip.querySelector("button").onclick = function(){ firstTipOff = true; tip.hidden = true; var f = host.querySelector(".exercise button.set");   /* a button, so the iPhone keyboard does not open */ if(f && f.focus){ try{ f.focus({ preventScroll: true }); }catch(e){} } };
+    host.appendChild(tip);
+  }
   host.appendChild(el("div","rulebox",
     "<strong>The overload rule:</strong> start where the low end of the rep range is hard. Add 1 rep per set each session. Hit the top → raise the weight, drop back down."));
 
@@ -2540,6 +2611,7 @@ function openWorkout(title, names, editable, opts){
       '<p class="proghint" hidden></p>'+
       '<p class="progwhy" hidden></p>'+
       '<p class="prognear" hidden></p>'+
+      '<p class="progtarget" hidden></p>'+
       '<button type="button" class="samelast" hidden>Same as last time</button>'+
       (missing ? '<p class="missnote">You removed this exercise from your library. It still works in this workout.</p>' : '')+
       '<div class="cue">'+esc(ex.cue)+'</div>'+
@@ -2580,7 +2652,10 @@ function openWorkout(title, names, editable, opts){
     } else if(c.wEl){
       var lw = null;
       entriesFor(ex.n, CUR.sess ? CUR.sess.id : null).some(function(row){ if(row.e.w && String(row.e.w).trim()){ lw = row.e.w; return true; } return false; });
-      if(lw) c.wEl.value = lw;
+      c.wLast = lw ? String(lw) : "";
+      var bw = bumpFor(c);   /* v31: after "Try X lb next" the box starts at X, not last time's weight */
+      c.wPre = bw != null ? fmtLb(bw) : c.wLast;
+      if(c.wPre) c.wEl.value = c.wPre;
     }
     paintLast(c);
     if(c.wEl){
@@ -2618,6 +2693,7 @@ function openWorkout(title, names, editable, opts){
         c.scheme = si.value;
         PREFS.scheme[ex.n] = si.value; prefsSave();
         if(c.touched) recordCard(c);
+        paintTarget(c);   /* v31 */
       });
       si.addEventListener("change", function(){
         if(parseScheme(si.value).sets !== c.plan.sets){ buildGrid(c, true); if(c.touched) recordCard(c); }
@@ -2997,7 +3073,7 @@ $("stopEdit").onclick = function(){
   function buildBackup(){
     var data = {};
     allKeys().forEach(function(k){ data[k] = lsGet(k); });
-    return { app: APP_ID, version: BACKUP_VERSION, build: "v30", exportedAt: new Date().toISOString(), data: data };
+    return { app: APP_ID, version: BACKUP_VERSION, build: "v31", exportedAt: new Date().toISOString(), data: data };
   }
   function downloadBlob(blob, name){
     var url = URL.createObjectURL(blob);
@@ -5596,7 +5672,7 @@ if("serviceWorker" in navigator && location.protocol.indexOf("http") === 0){
 }
 
 /* ============ boot ============ */
-try{ console.log("Progressive Overload build v30"); }catch(e){}
+try{ console.log("Progressive Overload build v31"); }catch(e){}
 storeGet("ft:custom", function(v){
   try{ CUSTOM = v ? JSON.parse(v) : []; }catch(e){ CUSTOM = []; }
   CUSTOM.forEach(function(x){ x.custom = true; if(idx(x.n)<0) LIB.push(x); });
@@ -5736,7 +5812,7 @@ window.__poLoadLeaflet = function(){
       var lib = window.__leafletSrc || (typeof L !== "undefined" ? "ok" : "loading");
       var mEl = document.getElementById("map");
       var size = mEl ? (mEl.clientWidth + "x" + mEl.clientHeight) : "?";
-      d.textContent = "v30 · lib:" + lib + " · " + mapStyle + ":" + p.name + "/" + (lastRouter||"-") + " " + size + " req:" + tileReq + " ok:" + tileOkN + " err:" + tileErrs + (switched.length ? " · fell back from " + switched.join(",") : "") + (diagNote ? " · " + diagNote : "");
+      d.textContent = "v31 · lib:" + lib + " · " + mapStyle + ":" + p.name + "/" + (lastRouter||"-") + " " + size + " req:" + tileReq + " ok:" + tileOkN + " err:" + tileErrs + (switched.length ? " · fell back from " + switched.join(",") : "") + (diagNote ? " · " + diagNote : "");
     }
     function mountTiles(){
       if(tiles) map.removeLayer(tiles);   /* not .off(): Leaflet's attribution cleanup hangs on the layer's remove event */
@@ -6215,7 +6291,7 @@ window.__poLoadLeaflet = function(){
       tries++;
       if(tries > 120 || window.__leafletSrc === "none"){
         el.innerHTML = '<div style="padding:24px;font-family:monospace;font-size:12px;color:#7E96A8;line-height:1.7"><b style="color:#E8F0F5">The map library could not be downloaded from either CDN.</b><br>The rest of the site is unaffected. This is usually a connection issue or a content blocker on this device.<br>Try: a different network, disabling ad/content blockers for this site, then reload.</div>';
-        var dg = document.getElementById("diagLine"); if(dg) dg.textContent = "v30 · lib:none (both CDNs failed)";
+        var dg = document.getElementById("diagLine"); if(dg) dg.textContent = "v31 · lib:none (both CDNs failed)";
         return;
       }
       setTimeout(waitL, 150);

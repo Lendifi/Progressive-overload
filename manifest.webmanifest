@@ -1,7 +1,7 @@
 {
   "name": "Progressive Overload",
   "short_name": "Overload",
-  "description": "Free workout tracking: prebuilt workouts for any equipment, a 172-exercise builder, your own described exercises, weight logging, and a run route mapper.",
+  "description": "Free workout tracking: prebuilt workouts for any equipment, a 182-exercise builder, your own described exercises, weight logging, and a run route mapper.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
