@@ -539,6 +539,59 @@
   .progtarget{font-size:15px;line-height:1.4;color:var(--ink);font-weight:800;margin:-2px 0 10px;}
   .progtarget[hidden]{display:none;}
   /* v31: first-workout "what to do" banner (new users only, until the first logged session) */
+  /* v32: Autoplay bar (top of every workout) and the full-screen player */
+  .apbar{margin-top:14px;padding:14px;border:2px solid #c4ccd6;border-radius:14px;background:rgba(255,255,255,.06);}
+  .apgo{display:block;width:100%;min-height:56px;border:0;border-radius:12px;background:var(--cobalt);color:#fff;font:inherit;font-size:20px;font-weight:800;letter-spacing:.02em;cursor:pointer;}
+  .apgo:focus-visible,.apchip:focus-visible,.apbar input:focus-visible,.apbar select:focus-visible,.apbar summary:focus-visible{outline:3px solid #ffc65c;outline-offset:2px;}
+  .apfields{display:flex;gap:10px;margin-top:12px;}
+  .apf{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#c4ccd6;}
+  .apf input{width:100%;min-height:52px;box-sizing:border-box;border:2px solid #c4ccd6;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:24px;font-weight:800;text-align:center;}
+  .apf input.bad{border-color:#ff6b5e;background:#fff1f0;}
+  .apchips{display:flex;gap:8px;margin-top:10px;align-items:center;}
+  .apchips:before{content:"Quick rest";font-size:13px;font-weight:700;color:#c4ccd6;margin-right:2px;}
+  .apchip{min-width:64px;min-height:44px;border-radius:999px;border:2px solid #c4ccd6;background:transparent;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;}
+  .apchip[aria-pressed=true]{background:#ffc65c;border-color:#ffc65c;color:var(--ink);}
+  .apmsg{margin:10px 0 0;font-size:15px;font-weight:700;color:#ffb4ac;}
+  .apmsg[hidden]{display:none;}
+  .apmore{margin-top:10px;font-size:14px;font-weight:700;color:#c4ccd6;}
+  .apmore summary{min-height:44px;display:flex;align-items:center;cursor:pointer;}
+  .apmorebody{display:flex;flex-direction:column;gap:10px;padding-bottom:4px;}
+  .apmorebody label.apr{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;color:#fff;}
+  .apmorebody select{min-height:44px;font:inherit;font-size:16px;border-radius:8px;padding:0 8px;}
+  .apmorebody input.apx{width:76px;min-height:44px;box-sizing:border-box;border:2px solid #c4ccd6;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:18px;font-weight:800;text-align:center;}
+  .apexn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .apov{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;color:#fff;background:#0b0f14;
+    padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;height:100vh;height:100dvh;}
+  .apov[hidden]{display:none;}
+  .apov.ap-ready{background:#1f2937;}
+  .apov.ap-work{background:#0b0f14;}
+  .apov.ap-rest{background:#0b3d2e;}
+  .apov.ap-done{background:#17306b;}
+  .aptop{width:100%;display:flex;flex-direction:column;gap:6px;align-items:center;}
+  .approg{width:100%;height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden;}
+  .approg i{display:block;height:100%;width:0;background:#ffc65c;}
+  .apex{font-family:var(--f-display);font-weight:800;font-size:clamp(26px,8vw,40px);line-height:1.05;text-transform:uppercase;margin-top:10px;overflow-wrap:anywhere;}
+  .apsetl{font-size:clamp(20px,6vw,28px);font-weight:800;}
+  .apwt{font-size:clamp(18px,5.5vw,24px);font-weight:700;color:#ffc65c;min-height:1.2em;}
+  .apphase{font-size:clamp(22px,7vw,32px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ffc65c;}
+  .apmid{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;min-height:0;}
+  .apnum{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular-nums;font-size:clamp(150px,52vw,340px);line-height:1;}
+  .apnext{font-size:clamp(18px,5.5vw,24px);font-weight:700;min-height:1.3em;color:#e6ebf2;}
+  .apctl{width:100%;display:flex;gap:10px;margin-top:12px;}
+  .apctl button{flex:1 1 0;min-height:64px;border-radius:14px;border:3px solid #fff;background:transparent;color:#fff;font:inherit;font-size:20px;font-weight:800;cursor:pointer;}
+  .apctl button.apmain{flex:1.4 1 0;background:#fff;color:#0b0f14;}
+  .apctl button:focus-visible{outline:4px solid #ffc65c;outline-offset:3px;}
+  .apsnd{align-self:flex-end;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;}
+  .apsnd:focus-visible{outline:3px solid #ffc65c;outline-offset:2px;}
+  .apdone{display:none;width:100%;flex-direction:column;gap:10px;margin-top:12px;}
+  .apov.ap-done .apdone{display:flex;}
+  .apov.ap-done .apctl,.apov.ap-done .approg,.apov.ap-done .apsnd{display:none;}
+  .apdone button{min-height:64px;border-radius:14px;border:3px solid #fff;background:transparent;color:#fff;font:inherit;font-size:20px;font-weight:800;cursor:pointer;}
+  .apdone button.apmain{background:#fff;color:#0b0f14;}
+  .apdone button:focus-visible{outline:4px solid #ffc65c;outline-offset:3px;}
+  .apsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  body.ap-on{overflow:hidden;}
+  @media (prefers-reduced-motion: no-preference){ .approg i{transition:width .3s;} }
   .firsttip{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--cobalt);border-radius:14px;padding:12px 12px 12px 16px;margin-bottom:14px;}
   .firsttip[hidden]{display:none;}
   .firsttip p{flex:1;font-size:16px;line-height:1.4;font-weight:700;color:var(--ink);margin:0;}
@@ -994,7 +1047,7 @@ if (typeof window.storage === "undefined") {
       <li><a href="/free-gym-workout-tracker-no-account/">Gym workout tracker with no account</a></li>
     </ul>
   </footer>
-  <p class="buildtag">build v31 &middot; map: OpenStreetMap / Esri</p>
+  <p class="buildtag">build v32 &middot; map: OpenStreetMap / Esri</p>
 </div>
 
 <!-- ============ prebuilt ============ -->
@@ -1138,7 +1191,7 @@ if (typeof window.storage === "undefined") {
       <div class="rm-map" id="map"></div>
       <div class="rm-hint" id="hint">Tap the map to drop your first point</div>
       <div class="rm-status" id="status"></div>
-      <div class="rm-diag" id="diagLine" aria-hidden="true">v31 · opening…</div>
+      <div class="rm-diag" id="diagLine" aria-hidden="true">v32 · opening…</div>
     </div>
     <div class="rm-rail">
       <div class="rm-railhead"><span id="railLabel">Distance rail</span><span id="railTotal">0.00 mi</span></div>
@@ -2539,6 +2592,7 @@ function openWorkout(title, names, editable, opts){
   var h = el("div","sheethead");
   h.innerHTML = '<p class="eyebrow" style="color:#9aa4b2;margin-bottom:6px">'+esc(parts[0])+' · '+(opts.coreFrom && opts.coreFrom < names.length ? opts.coreFrom+' exercises + core finisher' : names.length+' exercises')+' · Rest 60–90s</p>'+
     '<h2><span>'+esc(parts[1]||parts[0])+'</span></h2>'+
+    apBarHtml()+
     '<div class="sheetmeta"><span>'+(editable ? "Reps are suggestions - tap them to change. " : "")+'Enter your reps and tap Done after each set. Everything saves as you go.</span></div>'+
     (CUR.sess ? '<p class="sheetresume">Picked up where you left off today.</p>' : '');
   if(editable){
@@ -2711,6 +2765,7 @@ function openWorkout(title, names, editable, opts){
     '<div class="savednote" id="saveNote" role="status">\u2713 Saved on this device</div>');
   host.appendChild(foot);
   $("finishBtn").onclick = finishWorkout;
+  apWire();   /* v32 */
   show("workout");
   if(CUR.sess) liftWakeStart();   /* v23: picked up today's session */
 }
@@ -2730,7 +2785,317 @@ function finishWorkout(){
   }
   show(lastView);
 }
-$("wkBack").onclick = function(){ histFlush(); liftWakeOff(); show(lastView); };
+$("wkBack").onclick = function(){ if(AP) apStop(true); histFlush(); liftWakeOff(); show(lastView); };
+/* ============ v32: Autoplay ============
+   A bar at the top of every workout (prebuilt and builder): Autoplay, Reps per set, Rest between sets (seconds).
+   Autoplay counts the reps down on a full-screen player, rests, starts the next set by itself, then the next exercise.
+   Each finished set is logged with tickCell(c, cell, true), the same path as typing the reps and tapping Done,
+   so ft:hist and the double progression rule see exactly what a manual log would. Nothing is sent anywhere.
+   Last values live in ft:prefs.ap { reps, rest, pace, cue }. */
+var AP_DEF = { reps: 10, rest: 20, pace: 2, cue: true };
+var AP = null;
+function apPrefs(){
+  var p = PREFS && PREFS.ap, o = { reps: AP_DEF.reps, rest: AP_DEF.rest, pace: AP_DEF.pace, cue: AP_DEF.cue };
+  if(p && typeof p === "object"){
+    if(typeof p.reps === "number" && p.reps >= 1 && p.reps <= 99) o.reps = Math.floor(p.reps);
+    if(typeof p.rest === "number" && p.rest >= 0 && p.rest <= 600) o.rest = Math.floor(p.rest);
+    if(typeof p.pace === "number" && p.pace >= 1 && p.pace <= 5) o.pace = p.pace;
+    if(typeof p.cue === "boolean") o.cue = p.cue;
+  }
+  return o;
+}
+function apStore(k, v){ var o = apPrefs(); o[k] = v; PREFS.ap = o; prefsSave(); }
+function apNum(inp, lo, hi){
+  var v = inp.value.trim();
+  if(!/^\d{1,3}$/.test(v)) return null;
+  v = parseInt(v, 10);
+  return (v >= lo && v <= hi) ? v : null;
+}
+function apBarHtml(){
+  return '<div class="apbar" id="apBar">'+
+    '<button type="button" class="apgo" id="apGo" aria-label="Autoplay: start the hands-free workout">\u25B6 Autoplay</button>'+
+    '<div class="apfields">'+
+      '<label class="apf"><span>Reps per set</span><input id="apReps" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" enterkeyhint="go"></label>'+
+      '<label class="apf"><span>Rest between sets (sec)</span><input id="apRest" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" enterkeyhint="go"></label>'+
+    '</div>'+
+    '<div class="apchips" role="group" aria-label="Quick rest length">'+
+      '<button type="button" class="apchip" data-r="20" aria-pressed="false">20s</button>'+
+      '<button type="button" class="apchip" data-r="30" aria-pressed="false">30s</button>'+
+    '</div>'+
+    '<p class="apmsg" id="apMsg" role="alert" hidden></p>'+
+    '<details class="apmore" id="apMore"><summary>Pace, sound and reps for each exercise</summary><div class="apmorebody">'+
+      '<label class="apr">Seconds per rep <select id="apPace"><option value="1.5">1.5</option><option value="2">2</option><option value="2.5">2.5</option><option value="3">3</option></select></label>'+
+      '<label class="apr">Sound and voice cues <input type="checkbox" id="apCue" style="width:26px;height:26px"></label>'+
+      '<div id="apEx"></div>'+
+    '</div></details>'+
+  '</div>';
+}
+function apMsg(t){ var m = $("apMsg"); if(!m) return; m.textContent = t || ""; m.hidden = !t; }
+function apChips(){
+  var r = apNum($("apRest"), 0, 600);
+  [].forEach.call(document.querySelectorAll("#apBar .apchip"), function(b){ b.setAttribute("aria-pressed", r !== null && String(r) === b.getAttribute("data-r") ? "true" : "false"); });
+}
+function apWire(){
+  var bar = $("apBar"); if(!bar) return;
+  var o = apPrefs();
+  $("apReps").value = String(o.reps); $("apRest").value = String(o.rest);
+  $("apPace").value = String(o.pace); $("apCue").checked = o.cue;
+  apChips();
+  function digits(inp){ var d = inp.value.replace(/\D+/g, ""); if(d !== inp.value) inp.value = d; }
+  $("apReps").addEventListener("input", function(){
+    digits(this); var v = apNum(this, 1, 99);
+    this.classList.toggle("bad", v === null && this.value !== ""); if(v !== null){ apStore("reps", v); apMsg(""); }
+  });
+  $("apRest").addEventListener("input", function(){
+    digits(this); var v = apNum(this, 0, 600);
+    this.classList.toggle("bad", v === null && this.value !== ""); if(v !== null){ apStore("rest", v); apMsg(""); }
+    apChips();
+  });
+  [].forEach.call(bar.querySelectorAll(".apchip"), function(b){
+    b.addEventListener("click", function(){
+      var v = parseInt(b.getAttribute("data-r"), 10);
+      $("apRest").value = String(v); $("apRest").classList.remove("bad"); apStore("rest", v); apChips(); apMsg("");
+    });
+  });
+  [$("apReps"), $("apRest")].forEach(function(i){ i.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); apStart(); } }); });
+  $("apPace").addEventListener("change", function(){ apStore("pace", parseFloat(this.value)); });
+  $("apCue").addEventListener("change", function(){ apStore("cue", this.checked); });
+  $("apGo").addEventListener("click", apStart);
+  $("apMore").addEventListener("toggle", function(){ if(this.open) apExList(); });
+}
+function apRepsOk(c){ if(c.u === "time") return false; var p = c.plan || parseScheme(c.scheme); return p.kind !== "dist"; }
+function apSecs(c){ var p = c.plan || parseScheme(c.scheme); return c.u === "sec" || p.kind === "sec"; }
+function apExList(){
+  var host = $("apEx"); if(!host || !CUR) return;
+  host.innerHTML = "";
+  CUR.apOv = CUR.apOv || {};
+  var h = el("p", "", "Optional: reps for one exercise. Leave blank to use Reps per set."); h.style.margin = "0"; host.appendChild(h);
+  CUR.cards.forEach(function(c, ci){
+    var row = el("label", "apr"); row.style.marginTop = "8px";
+    var nm = el("span", "apexn", esc(c.n)); row.appendChild(nm);
+    if(!apRepsOk(c)){ row.appendChild(el("span", "", "timed, skipped")); host.appendChild(row); return; }
+    var i = document.createElement("input"); i.className = "apx"; i.type = "text"; i.setAttribute("inputmode", "numeric"); i.setAttribute("pattern", "[0-9]*"); i.maxLength = 3;
+    i.setAttribute("autocomplete", "off");
+    i.setAttribute("aria-label", c.n + (apSecs(c) ? " seconds" : " reps") + " for autoplay (optional)");
+    i.placeholder = apSecs(c) ? ((c.cells[0] && c.cells[0].inp.placeholder) || "sec") : "";
+    if(CUR.apOv[ci]) i.value = String(CUR.apOv[ci]);
+    i.addEventListener("input", function(){
+      var d = i.value.replace(/\D+/g, ""); if(d !== i.value) i.value = d;
+      var v = apNum(i, 1, 300); if(v === null){ delete CUR.apOv[ci]; } else CUR.apOv[ci] = v;
+    });
+    row.appendChild(i); host.appendChild(row);
+  });
+}
+function apBuildSteps(o){
+  var steps = [], ov = (CUR && CUR.apOv) || {};
+  CUR.cards.forEach(function(c, ci){
+    if(!apRepsOk(c)) return;
+    var secs = apSecs(c), plan = c.plan || parseScheme(c.scheme);
+    c.cells.forEach(function(cell, k){
+      if(cell.d) return;
+      var n = ov[ci];
+      if(!n){ if(secs){ var ph = parseInt(cell.inp.placeholder, 10); n = ph > 0 ? ph : (plan.lo || 30); } else n = o.reps; }
+      steps.push({ c: c, cell: cell, k: k, sets: c.cells.length, n: n, secs: secs });
+    });
+  });
+  return steps;
+}
+function apWeightText(c){
+  if(!c.wEl) return "";
+  var w = c.wEl.value.trim(); if(!w) return "";
+  return parseWeight(w) !== null ? parseWeight(w) + " lb" : w;
+}
+function apOverlay(){
+  var ov = $("apOv");
+  if(ov) return ov;
+  ov = el("div", "apov"); ov.id = "apOv"; ov.hidden = true;
+  ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Autoplay workout");
+  ov.innerHTML =
+    '<div class="aptop"><button type="button" class="apsnd" id="apSnd" aria-pressed="true">Sound: on</button>'+
+      '<div class="approg" aria-hidden="true"><i id="apBarFill"></i></div>'+
+      '<div class="apex" id="apExN"></div><div class="apsetl" id="apSetL"></div><div class="apwt" id="apWt"></div></div>'+
+    '<div class="apmid"><div class="apphase" id="apPhase"></div><div class="apnum" id="apNum" aria-hidden="true"></div><div class="apnext" id="apNext"></div></div>'+
+    '<div class="apsr" id="apLive" role="status" aria-live="polite"></div>'+
+    '<div class="apctl"><button type="button" class="apmain" id="apPause">Pause</button><button type="button" id="apSkip">Skip</button><button type="button" id="apStop">Stop</button></div>'+
+    '<div class="apdone"><button type="button" class="apmain" id="apFin">Save and finish</button><button type="button" id="apBack">Back to workout</button></div>';
+  document.body.appendChild(ov);
+  $("apPause").onclick = apTogglePause;
+  $("apSkip").onclick = apSkip;
+  $("apStop").onclick = function(){ apStop(false); };
+  $("apFin").onclick = function(){ apClose(); finishWorkout(); };
+  $("apBack").onclick = function(){ apClose(); };
+  $("apSnd").onclick = function(){
+    if(!AP) return; AP.cue = !AP.cue; apStore("cue", AP.cue);
+    var cb = $("apCue"); if(cb) cb.checked = AP.cue;
+    if(!AP.cue){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+    apPaint();
+  };
+  return ov;
+}
+function apSpeed(){ var s = window.__poApSpeed; return (typeof s === "number" && s > 0) ? s : 1; }
+function apMs(){
+  var a = AP, base = (a.phase === "work" && !a.steps[a.i].secs) ? a.pace * 1000 : 1000;
+  return Math.max(5, base * apSpeed());
+}
+function apBeep(freq, ms){
+  if(!AP || !AP.cue || !AP.ctx) return;
+  try{
+    var ctx = AP.ctx, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.value = freq; g.gain.value = 0.12;
+    o.connect(g); g.connect(ctx.destination);
+    var t = ctx.currentTime; o.start(t); o.stop(t + ms / 1000);
+  }catch(e){}
+}
+function apSay(t){
+  if(!AP || !AP.cue) return;
+  try{
+    var ss = window.speechSynthesis; if(!ss || !window.SpeechSynthesisUtterance) return;
+    ss.cancel(); var u = new SpeechSynthesisUtterance(t); u.rate = 1.05; ss.speak(u);
+  }catch(e){}
+}
+function apStepLine(s){ return s.c.n + ", set " + (s.k + 1) + " of " + s.sets + ", " + s.n + (s.secs ? " seconds" : " reps"); }
+function apPaint(){
+  var a = AP; if(!a) return;
+  var ov = $("apOv"), s = a.steps[Math.min(a.i, a.steps.length - 1)];
+  ov.className = "apov ap-" + a.phase;
+  $("apSnd").textContent = a.cue ? "Sound: on" : "Sound: off"; $("apSnd").setAttribute("aria-pressed", a.cue ? "true" : "false");
+  $("apBarFill").style.width = Math.round(100 * Math.min(a.i, a.steps.length) / a.steps.length) + "%";
+  if(a.phase === "done"){
+    $("apExN").textContent = "Workout done"; $("apSetL").textContent = a.logged + " set" + (a.logged === 1 ? "" : "s") + " saved";
+    $("apWt").textContent = ""; $("apPhase").textContent = ""; $("apNum").textContent = "\u2713"; $("apNext").textContent = "Nice work.";
+    return;
+  }
+  $("apExN").textContent = s.c.n;
+  $("apSetL").textContent = "Set " + (s.k + 1) + " of " + s.sets + "  \u00B7  " + (a.i + 1) + "/" + a.steps.length + " overall";
+  $("apWt").textContent = apWeightText(s.c) ? "Weight " + apWeightText(s.c) : "";
+  $("apPhase").textContent = a.phase === "ready" ? "Get ready" : a.phase === "rest" ? "Rest" : (s.secs ? "Hold" : "Reps");
+  $("apNum").textContent = String(a.n);
+  $("apNext").textContent = a.phase === "work" ? "" : "Next: " + s.n + (s.secs ? " seconds" : " reps");
+  $("apPause").textContent = a.paused ? "Resume" : "Pause";
+  $("apSkip").textContent = a.phase === "work" ? "Skip set" : a.phase === "rest" ? "Skip rest" : "Skip";
+  $("apSkip").setAttribute("aria-label", $("apSkip").textContent);
+}
+function apSchedule(){
+  clearTimeout(AP.timer);
+  if(AP.paused || AP.phase === "done") return;
+  AP.timer = setTimeout(apTick, apMs());
+}
+function apLive(t){ var l = $("apLive"); if(l) l.textContent = t; }
+function apTick(){
+  var a = AP; if(!a) return;
+  a.n--;
+  if(a.n > 0){
+    if(a.phase === "work") apBeep(660, 70); else if(a.n <= 3) apBeep(990, 90);
+    if(a.phase !== "work" && a.n <= 3 && a.cue && a.n > 0) apSayNum(a.n);
+    apPaint(); apSchedule(); return;
+  }
+  if(a.phase === "work"){ apLogSet(); apAfterSet(); }
+  else apBeginSet();
+}
+function apSayNum(n){ try{ var ss = window.speechSynthesis; if(!ss || !window.SpeechSynthesisUtterance) return; ss.cancel(); ss.speak(new SpeechSynthesisUtterance(String(n))); }catch(e){} }
+function apBeginSet(){
+  var a = AP, s = a.steps[a.i];
+  a.phase = "work"; a.n = s.n;
+  apBeep(1200, 220);
+  apSay(s.c.n + ", set " + (s.k + 1) + " of " + s.sets + ". Go.");
+  apLive(apStepLine(s));
+  apPaint(); apSchedule();
+}
+function apLogSet(){
+  var a = AP, s = a.steps[a.i];
+  s.cell.inp.value = String(s.n);
+  tickCell(s.c, s.cell, true);   /* same path as tapping Done for the set */
+  a.logged++;
+}
+function apAfterSet(){
+  var a = AP;
+  a.i++;
+  if(a.i >= a.steps.length){ apFinish(); return; }
+  if(a.rest > 0){
+    a.phase = "rest"; a.n = a.rest;
+    apBeep(500, 200);
+    apSay("Rest " + a.rest + " seconds.");
+    apLive("Rest " + a.rest + " seconds. Next: " + apStepLine(a.steps[a.i]));
+    apPaint(); apSchedule();
+  } else apBeginSet();
+}
+function apFinish(){
+  var a = AP;
+  a.phase = "done"; clearTimeout(a.timer);
+  if(a.logged) histWriteNow(true);
+  apBeep(1200, 300); apSay("Workout complete.");
+  apLive("Workout done. " + a.logged + " sets saved.");
+  apPaint();
+  try{ $("apFin").focus(); }catch(e){}
+}
+function apTogglePause(){
+  var a = AP; if(!a || a.phase === "done") return;
+  a.paused = !a.paused;
+  if(a.paused){ clearTimeout(a.timer); try{ window.speechSynthesis.cancel(); }catch(e){} apLive("Paused"); }
+  else { apLive("Resumed"); apSchedule(); }
+  apPaint();
+}
+function apSkip(){
+  var a = AP; if(!a || a.phase === "done") return;
+  clearTimeout(a.timer);
+  if(a.paused){ a.paused = false; }
+  if(a.phase === "work"){ apAfterSet(); }   /* skipped set is not logged */
+  else apBeginSet();
+}
+function apClose(){
+  var a = AP; if(a){ clearTimeout(a.timer); }
+  try{ window.speechSynthesis.cancel(); }catch(e){}
+  try{ if(a && a.ctx && a.ctx.close) a.ctx.close(); }catch(e){}
+  AP = null;
+  var ov = $("apOv"); if(ov) ov.hidden = true;
+  document.body.classList.remove("ap-on");
+  var g = $("apGo"); if(g){ try{ g.focus({ preventScroll: true }); }catch(e){} }
+}
+function apStop(quiet){
+  var a = AP; if(!a) return;
+  var n = a.logged;
+  if(n) histWriteNow(true);
+  apClose();
+  if(!quiet) svToast(n ? "Autoplay stopped. " + n + " set" + (n === 1 ? "" : "s") + " saved." : "Autoplay stopped. Nothing was logged.");
+}
+function apStart(){
+  if(AP || !CUR) return;
+  var r = apNum($("apReps"), 1, 99), s = apNum($("apRest"), 0, 600);
+  if(r === null){ $("apReps").classList.add("bad"); apMsg("Type reps per set, a number from 1 to 99."); $("apReps").focus(); return; }
+  if(s === null){ $("apRest").classList.add("bad"); apMsg("Type the rest in seconds, a number from 0 to 600."); $("apRest").focus(); return; }
+  apMsg("");
+  var o = apPrefs(); o.reps = r; o.rest = s; PREFS.ap = o; prefsSave();
+  var steps = apBuildSteps(o);
+  if(!steps.length){ apMsg("Nothing to play: every set is already done, or this workout only has timed or distance moves."); return; }
+  try{ var ae = document.activeElement; if(ae && ae.blur) ae.blur(); }catch(e){}
+  var ctx = null;
+  try{ var AC = window.AudioContext || window.webkitAudioContext; if(AC){ ctx = new AC(); if(ctx.resume) ctx.resume(); } }catch(e){ ctx = null; }
+  AP = { steps: steps, i: 0, phase: "ready", n: 3, paused: false, timer: null, rest: s, pace: o.pace, cue: o.cue, logged: 0, ctx: ctx };
+  liftWakeStart();   /* keep the screen awake, same lock the workout page already uses */
+  var ov = apOverlay(); ov.hidden = false;
+  document.body.classList.add("ap-on");
+  apSay("Get ready.");
+  apLive("Get ready. First: " + apStepLine(steps[0]));
+  apPaint(); apSchedule();
+  try{ $("apPause").focus({ preventScroll: true }); }catch(e){}
+}
+document.addEventListener("keydown", function(e){
+  if(!AP) return;
+  if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); if(AP.phase === "done") apClose(); else apStop(false); return; }
+  if(e.key === " " || e.code === "Space"){ e.preventDefault(); e.stopPropagation(); apTogglePause(); return; }
+  if(e.key === "Tab"){
+    var bs = [].filter.call($("apOv").querySelectorAll("button"), function(b){ return b.offsetParent !== null || b === document.activeElement; });
+    if(!bs.length) return;
+    var at = bs.indexOf(document.activeElement);
+    e.preventDefault();
+    var nx = e.shiftKey ? (at <= 0 ? bs.length - 1 : at - 1) : (at < 0 || at >= bs.length - 1 ? 0 : at + 1);
+    bs[nx].focus();
+  }
+}, true);
+document.addEventListener("keyup", function(e){ if(AP && (e.key === " " || e.code === "Space")){ e.preventDefault(); e.stopPropagation(); } }, true);
+document.addEventListener("visibilitychange", function(){ if(AP && document.visibilityState !== "visible" && !AP.paused && AP.phase !== "done") apTogglePause(); });
+window.__poAp = function(){ return AP ? { phase: AP.phase, n: AP.n, i: AP.i, total: AP.steps.length, paused: AP.paused, logged: AP.logged, cue: AP.cue } : null; };   /* read-only, for the regression suite */
+
 
 /* ============ v15: saved workouts (ft:saved) ============ */
 var SV_KEY = "ft:saved", SV_VERSION = 1, SV_MAXNAME = 40;
@@ -3073,7 +3438,7 @@ $("stopEdit").onclick = function(){
   function buildBackup(){
     var data = {};
     allKeys().forEach(function(k){ data[k] = lsGet(k); });
-    return { app: APP_ID, version: BACKUP_VERSION, build: "v31", exportedAt: new Date().toISOString(), data: data };
+    return { app: APP_ID, version: BACKUP_VERSION, build: "v32", exportedAt: new Date().toISOString(), data: data };
   }
   function downloadBlob(blob, name){
     var url = URL.createObjectURL(blob);
@@ -5672,7 +6037,7 @@ if("serviceWorker" in navigator && location.protocol.indexOf("http") === 0){
 }
 
 /* ============ boot ============ */
-try{ console.log("Progressive Overload build v31"); }catch(e){}
+try{ console.log("Progressive Overload build v32"); }catch(e){}
 storeGet("ft:custom", function(v){
   try{ CUSTOM = v ? JSON.parse(v) : []; }catch(e){ CUSTOM = []; }
   CUSTOM.forEach(function(x){ x.custom = true; if(idx(x.n)<0) LIB.push(x); });
@@ -5812,7 +6177,7 @@ window.__poLoadLeaflet = function(){
       var lib = window.__leafletSrc || (typeof L !== "undefined" ? "ok" : "loading");
       var mEl = document.getElementById("map");
       var size = mEl ? (mEl.clientWidth + "x" + mEl.clientHeight) : "?";
-      d.textContent = "v31 · lib:" + lib + " · " + mapStyle + ":" + p.name + "/" + (lastRouter||"-") + " " + size + " req:" + tileReq + " ok:" + tileOkN + " err:" + tileErrs + (switched.length ? " · fell back from " + switched.join(",") : "") + (diagNote ? " · " + diagNote : "");
+      d.textContent = "v32 · lib:" + lib + " · " + mapStyle + ":" + p.name + "/" + (lastRouter||"-") + " " + size + " req:" + tileReq + " ok:" + tileOkN + " err:" + tileErrs + (switched.length ? " · fell back from " + switched.join(",") : "") + (diagNote ? " · " + diagNote : "");
     }
     function mountTiles(){
       if(tiles) map.removeLayer(tiles);   /* not .off(): Leaflet's attribution cleanup hangs on the layer's remove event */
@@ -6291,7 +6656,7 @@ window.__poLoadLeaflet = function(){
       tries++;
       if(tries > 120 || window.__leafletSrc === "none"){
         el.innerHTML = '<div style="padding:24px;font-family:monospace;font-size:12px;color:#7E96A8;line-height:1.7"><b style="color:#E8F0F5">The map library could not be downloaded from either CDN.</b><br>The rest of the site is unaffected. This is usually a connection issue or a content blocker on this device.<br>Try: a different network, disabling ad/content blockers for this site, then reload.</div>';
-        var dg = document.getElementById("diagLine"); if(dg) dg.textContent = "v31 · lib:none (both CDNs failed)";
+        var dg = document.getElementById("diagLine"); if(dg) dg.textContent = "v32 · lib:none (both CDNs failed)";
         return;
       }
       setTimeout(waitL, 150);
